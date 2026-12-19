@@ -22,10 +22,11 @@ for direct applications; don't commit it here.
 
 1. Create a repo named `SnehaHBhat.github.io` on GitHub (public, no README/licence —
    this folder already has the files).
-2. From this folder:
+2. In a terminal opened on this folder, run:
 
-       git remote add origin https://github.com/SnehaHBhat/SnehaHBhat.github.io.git
        git push -u origin main
+
+   (the `origin` remote is already configured)
 
 3. In the repo: Settings -> Pages -> Source: "Deploy from a branch", branch `main`,
    folder `/ (root)`.
