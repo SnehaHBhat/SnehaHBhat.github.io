@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sneha H Bhat — Cloud, DevOps &amp; Security Engineer</title>
+<meta name="description" content="Portfolio of Sneha H Bhat, a Cloud, DevOps and Security Engineer in Boston. AWS and Oracle Cloud certified, six years of enterprise infrastructure at IBM and Kyndryl.">
+<meta name="claude:search" content="A personal portfolio website for a cloud, DevOps and security engineer. Visitors see a circular portrait, read a short bio, download a resume, see an animated DevSecOps loop diagram, browse GitHub-linked projects, skills, certifications and work experience, and find contact links. Dark design in black and deep navy blue with cyan, violet, mint and amber accents.">
+<meta property="og:title" content="Sneha H Bhat — Cloud, DevOps &amp; Security Engineer">
+<meta property="og:description" content="AWS and Oracle Cloud certified engineer building secure, automated cloud infrastructure.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Schibsted+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Black + dark blue is the brand, so both light and dark viewers get the same dark palette */
+:root{
+  --black:#04060B; --bg:#070B16; --navy:#0B1D45; --navy-2:#112A63; --surface:#0C1428;
+  --line:#1C2A4A; --ink:#E8EEFA; --muted:#9DAACB;
+  /* cyan + amber are the original accents; violet and mint extend the same cool-dark family */
+  --cyan:#4CC9F0; --amber:#F4B860; --violet:#8B7BF7; --mint:#3DDC97;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark } }
+:root[data-theme="dark"]{ color-scheme:dark }
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px);background:var(--black)}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:rgba(4,6,11,.85);backdrop-filter:blur(10px)}
+h1,h2,h3,.logo,.big{font-family:"Sora","Schibsted Grotesk",system-ui,sans-serif}
+a{color:var(--cyan);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px;border-radius:4px}
+.wrap{max-width:70rem;margin:0 auto;padding:0 1.5rem}
+.grad{background:linear-gradient(100deg,var(--cyan) 5%,var(--violet) 55%,var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:rgba(4,6,11,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header::after{content:"";display:block;height:2px;background:linear-gradient(90deg,var(--cyan),var(--violet) 40%,var(--amber) 75%,var(--mint));opacity:.7}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:4rem;gap:1rem}
+.logo{font-weight:700;color:var(--ink);text-decoration:none;font-size:1.05rem;display:flex;align-items:center;gap:.6rem}
+.mark{width:2rem;height:2rem;border-radius:8px;background:linear-gradient(140deg,var(--violet),var(--navy));border:1px solid #3B47A8;display:grid;place-items:center;font-size:.85rem;color:#EDEAFF;font-weight:700}
+.bar nav{display:flex;align-items:center;gap:1.4rem}
+nav ul{list-style:none;display:flex;gap:1.6rem;margin:0;padding:0}
+nav a{color:var(--muted);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--ink)}
+.nav-gh{display:inline-grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:8px;border:1px solid var(--line);color:var(--muted);background:rgba(12,20,40,.6)}
+.nav-gh:hover{color:var(--ink);border-color:var(--violet)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(60rem 30rem at 85% 10%, rgba(17,42,99,.75), transparent 60%),
+  radial-gradient(42rem 26rem at 6% 88%, rgba(139,123,247,.22), transparent 66%),
+  linear-gradient(180deg,var(--black),var(--bg));}
+.hero::before{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(76,201,240,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(76,201,240,.06) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,#000 30%,transparent 95%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding:5rem 0 4.5rem}
+.hello{color:var(--cyan);font-weight:600;margin:0 0 .75rem}
+.hero h1{font-size:clamp(2.6rem,6.4vw,4.6rem);line-height:1.04;letter-spacing:-0.03em;margin:0 0 1.25rem;font-weight:700}
+.role{font-size:clamp(1.1rem,2vw,1.3rem);color:var(--ink);margin:0 0 1rem;font-weight:500}
+.bio{color:var(--muted);max-width:36rem;margin:0 0 2rem}
+.status{display:inline-flex;align-items:center;gap:.6rem;font-size:.95rem;border:1px solid var(--line);background:rgba(12,20,40,.8);padding:.5rem .9rem;border-radius:999px}
+.dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(61,220,151,.15)}
+.ctas{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:2.9rem;padding:0 1.3rem;border-radius:8px;font-weight:600;text-decoration:none;font-size:1rem;transition:transform .16s ease,background .16s ease,border-color .16s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--cyan);color:#04121C;box-shadow:0 8px 22px -10px rgba(76,201,240,.75)}
+.btn.primary:hover{background:#7AD8F5}
+.btn.accent{background:linear-gradient(130deg,var(--violet),#6454DC);color:#fff;box-shadow:0 8px 22px -10px rgba(139,123,247,.9)}
+.btn.accent:hover{background:linear-gradient(130deg,#A294FF,#7A6AEC)}
+.btn.ghost{color:var(--ink);border:1px solid #2A3D66;background:rgba(11,29,69,.4)}
+.btn.ghost:hover{border-color:var(--cyan)}
+
+/* circular portrait */
+.portrait{position:relative;width:10.5rem;height:10.5rem;margin:0 0 1.6rem}
+.portrait::before{content:"";position:absolute;inset:-2.2rem;border-radius:50%;
+  background:radial-gradient(circle,rgba(139,123,247,.30),rgba(76,201,240,.12) 45%,transparent 70%)}
+.portrait::after{content:"";position:absolute;inset:-7px;border-radius:50%;
+  background:conic-gradient(from 0deg,var(--cyan),var(--violet) 30%,var(--amber) 58%,var(--mint) 80%,var(--cyan));
+  animation:ring-spin 16s linear infinite}
+.portrait img{position:relative;z-index:1;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center;
+  border:5px solid var(--bg);display:block;transition:transform .35s ease}
+.portrait:hover img{transform:scale(1.04)}
+@keyframes ring-spin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion: reduce){ .portrait::after{animation:none} .btn:hover{transform:none} }
+
+/* loop visual */
+.loop{width:100%;height:auto;display:block}
+.loop .track{fill:none;stroke:#1E3870;stroke-width:14;stroke-linecap:round}
+.loop .glow{fill:none;stroke:url(#loopGrad);stroke-width:3;stroke-linecap:round}
+.loop text{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:15px;fill:#C9D5F0}
+.loop .lobe{font-family:"Sora",system-ui,sans-serif;font-size:22px;font-weight:700;fill:#5D79B8}
+.loop .node{fill:var(--bg);stroke:var(--cyan);stroke-width:2}
+.loop .pulse{fill:var(--amber)}
+.caption{text-align:center;color:var(--muted);font-size:.9rem;margin:.5rem 0 0}
+
+/* stats */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--black)}
+.stats ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr)}
+.stats li{position:relative;padding:1.75rem 1.5rem;border-left:1px solid var(--line)}
+.stats li::after{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:currentColor;opacity:.6}
+.stats li:first-child{border-left:0}
+.stats li:nth-child(1){color:var(--cyan)}
+.stats li:nth-child(2){color:var(--violet)}
+.stats li:nth-child(3){color:var(--amber)}
+.stats li:nth-child(4){color:var(--mint)}
+.stats strong{display:block;font-family:"Sora",sans-serif;font-size:clamp(1.6rem,3vw,2.2rem);color:currentColor;line-height:1.2}
+.stats span{color:var(--muted);font-size:.95rem}
+
+/* sections */
+section{padding:5rem 0}
+.alt{background:linear-gradient(180deg,var(--bg),#081230)}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:2.5rem;flex-wrap:wrap}
+h2{font-size:clamp(1.8rem,3.6vw,2.5rem);letter-spacing:-0.02em;margin:0;line-height:1.15}
+h2::after{content:"";display:block;width:3.25rem;height:4px;border-radius:999px;margin-top:.8rem;background:linear-gradient(90deg,var(--cyan),var(--violet))}
+.head p{margin:0;color:var(--muted);max-width:28rem}
+
+/* projects */
+.projects{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem}
+.card{position:relative;overflow:hidden;background:linear-gradient(160deg,#0E1B3B,var(--surface) 60%);border:1px solid var(--line);border-radius:14px;padding:1.75rem;display:flex;flex-direction:column;gap:1rem;transition:transform .2s ease,border-color .2s ease}
+.card::before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:var(--accent,var(--cyan));opacity:.85}
+.card:hover{transform:translateY(-3px);border-color:#2E4680}
+.card.feature{grid-column:span 2;display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;align-items:center}
+.card h3{margin:0;font-size:1.35rem;letter-spacing:-0.01em}
+.card p{margin:0;color:var(--muted)}
+.badge{align-self:flex-start;display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;font-weight:600;color:#1C1405;background:var(--amber);padding:.25rem .7rem;border-radius:999px}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:0;padding:0}
+.tags li{font-size:.85rem;color:#BFD4FF;background:rgba(17,42,99,.6);border:1px solid #213B75;padding:.2rem .65rem;border-radius:6px}
+.repo{display:inline-flex;align-items:center;gap:.45rem;align-self:flex-start;font-weight:600;font-size:.95rem;color:var(--ink);text-decoration:none;
+  border:1px solid #2A3D66;background:rgba(11,29,69,.5);border-radius:8px;padding:.45rem .85rem;transition:border-color .18s ease,color .18s ease}
+.repo:hover{border-color:var(--violet);color:#CFC6FF}
+.repo svg{flex:none}
+.arch{width:100%;height:auto}
+.arch rect{fill:#0A1430;stroke:#2A4A8E}
+.arch text{font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:13px;fill:#D6E0F7}
+.arch .ln{stroke:var(--cyan);stroke-width:1.5;fill:none}
+.gh-cta{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;margin-top:1.75rem;padding:1.4rem 1.6rem;border-radius:14px;
+  border:1px solid #2A3D66;background:linear-gradient(120deg,rgba(139,123,247,.16),rgba(76,201,240,.07))}
+.gh-cta p{margin:0;color:var(--muted);flex:1 1 18rem}
+.gh-cta strong{color:var(--ink);display:block;font-family:"Sora",sans-serif;font-size:1.1rem}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem}
+.skill{border:1px solid var(--line);border-radius:14px;padding:1.5rem;background:rgba(12,20,40,.6);transition:transform .2s ease,border-color .2s ease}
+.skill:hover{transform:translateY(-3px)}
+.ico{width:2.6rem;height:2.6rem;border-radius:10px;display:grid;place-items:center;background:rgba(76,201,240,.1);color:var(--cyan);margin-bottom:1rem}
+.skill:nth-child(1):hover{border-color:rgba(76,201,240,.55)}
+.skill:nth-child(2) .ico{background:rgba(139,123,247,.14);color:var(--violet)}
+.skill:nth-child(2):hover{border-color:rgba(139,123,247,.55)}
+.skill:nth-child(3) .ico{background:rgba(244,184,96,.12);color:var(--amber)}
+.skill:nth-child(3):hover{border-color:rgba(244,184,96,.5)}
+.skill:nth-child(4) .ico{background:rgba(61,220,151,.12);color:var(--mint)}
+.skill:nth-child(4):hover{border-color:rgba(61,220,151,.5)}
+.skill h3{margin:0 0 .6rem;font-size:1.05rem}
+.skill ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:.97rem}
+.skill li{padding:.15rem 0}
+.certs{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.cert{display:flex;align-items:center;gap:.85rem;border:1px solid #2A4A8E;background:linear-gradient(135deg,var(--navy),#08122B);border-radius:12px;padding:.9rem 1.2rem}
+.cert svg{color:var(--amber);flex:none}
+.cert:nth-child(2) svg{color:var(--mint)}
+.cert strong{display:block;font-size:1rem}
+.cert span{color:var(--muted);font-size:.9rem}
+
+/* experience */
+.timeline{list-style:none;margin:0;padding:0;position:relative}
+.timeline::before{content:"";position:absolute;left:.55rem;top:.5rem;bottom:.5rem;width:2px;background:linear-gradient(var(--cyan),var(--violet) 55%,#1E3870)}
+.timeline li{position:relative;padding:0 0 2.25rem 2.5rem}
+.timeline li:last-child{padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:0;top:.35rem;width:1.15rem;height:1.15rem;border-radius:50%;background:var(--bg);border:2px solid var(--cyan)}
+.timeline > li:nth-child(2)::before{border-color:var(--violet)}
+.timeline > li:nth-child(3)::before{border-color:var(--mint)}
+.when{color:var(--amber);font-size:.95rem;font-weight:600;font-variant-numeric:tabular-nums}
+.timeline h3{margin:.15rem 0 0;font-size:1.2rem}
+.org{color:var(--muted)}
+.timeline ul{margin:.75rem 0 0;padding-left:1.1rem;color:#C4CEE6;max-width:46rem}
+.timeline ul li{padding:0 0 .35rem;position:static}
+.timeline ul li::before{display:none}
+
+/* education */
+.edu{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:3rem}
+.edu div{border:1px solid var(--line);border-left:3px solid var(--violet);border-radius:14px;padding:1.5rem;background:rgba(12,20,40,.6)}
+.edu div:nth-child(2){border-left-color:var(--mint)}
+.edu h3{margin:.2rem 0 .25rem;font-size:1.1rem}
+.edu p{margin:0;color:var(--muted)}
+
+/* contact */
+.contact{background:
+  radial-gradient(50rem 24rem at 15% 100%, rgba(17,42,99,.8), transparent 70%),
+  radial-gradient(38rem 20rem at 92% 0%, rgba(139,123,247,.20), transparent 70%),
+  var(--black);border-top:1px solid var(--line)}
+.contact .big{font-size:clamp(2rem,5vw,3.4rem);font-weight:700;letter-spacing:-0.03em;line-height:1.08;margin:0 0 1.25rem;max-width:18ch}
+.contact p{color:var(--muted);max-width:34rem;margin:0 0 2rem}
+.links{display:flex;flex-wrap:wrap;gap:.75rem}
+
+footer{background:var(--black);border-top:1px solid var(--line);padding:1.75rem 0;color:var(--muted);font-size:.9rem}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.foot nav{display:flex;gap:1.2rem}
+
+@media (prefers-reduced-motion: reduce){ .loop .pulse{display:none} .card:hover,.skill:hover{transform:none} }
+
+@media (max-width:900px){
+  .hero-grid{grid-template-columns:1fr;padding:3.5rem 0 3.5rem;gap:2rem}
+  .stats ul{grid-template-columns:repeat(2,1fr)}
+  .stats li:nth-child(3){border-left:0}
+  .stats li:nth-child(n+3){border-top:1px solid var(--line)}
+  .projects{grid-template-columns:1fr}
+  .card.feature{grid-column:auto;grid-template-columns:1fr}
+  .skills{grid-template-columns:repeat(2,1fr)}
+  .edu{grid-template-columns:1fr}
+}
+@media (max-width:560px){
+  nav ul{gap:1rem} nav li.hide-sm{display:none}
+  .logo .name{display:none}
+  .skills{grid-template-columns:1fr}
+  section{padding:3.75rem 0}
+  .portrait{width:8.5rem;height:8.5rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#top"><span class="mark" aria-hidden="true">SB</span><span class="name">Sneha H Bhat</span></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#work">Projects</a></li>
+        <li class="hide-sm"><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a class="nav-gh" href="https://github.com/SnehaHBhat" target="_blank" rel="noopener" aria-label="GitHub profile">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="portrait">
+          <img src="assets/sneha.jpg" alt="Portrait of Sneha H Bhat" width="340" height="340">
+        </div>
+        <p class="hello">Hi, I’m Sneha.</p>
+        <h1>Secure infrastructure, <span class="grad">automated end to end.</span></h1>
+        <p class="role">Cloud, DevOps &amp; Security Engineer</p>
+        <p class="bio">AWS and Oracle Cloud certified engineer with 6 years at IBM and Kyndryl keeping enterprise Linux infrastructure secure, compliant and automated. I turn manual operations into code with Python and Ansible, and now build cloud-native, AI-powered systems on AWS while completing my Master’s in Cloud Computing at Northeastern.</p>
+        <span class="status"><span class="dot" aria-hidden="true"></span>Open to Cloud, DevOps &amp; Security roles</span>
+        <div class="ctas">
+          <a class="btn primary" href="#work">View my projects</a>
+          <a class="btn accent" href="assets/Sneha-H-Bhat-Resume.pdf" download="Sneha-H-Bhat-Resume.pdf">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m16.5 10.5-4.5 4.5-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+            Download résumé</a>
+          <a class="btn ghost" href="https://github.com/SnehaHBhat" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            GitHub</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/sneha-h-bhat" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg>
+            LinkedIn</a>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <svg class="loop" viewBox="0 0 600 340" role="img" aria-label="DevSecOps loop: code, build, test, deploy, operate and monitor, with security at the center">
+          <defs>
+            <linearGradient id="loopGrad" x1="0" x2="1">
+              <stop offset="0" stop-color="#4CC9F0"/><stop offset=".5" stop-color="#8B7BF7"/><stop offset="1" stop-color="#4CC9F0"/>
+            </linearGradient>
+          </defs>
+          <path id="inf" class="track" d="M300 170 C 245 80, 110 80, 110 170 C 110 260, 245 260, 300 170 C 355 80, 490 80, 490 170 C 490 260, 355 260, 300 170 Z"/>
+          <path class="glow" d="M300 170 C 245 80, 110 80, 110 170 C 110 260, 245 260, 300 170 C 355 80, 490 80, 490 170 C 490 260, 355 260, 300 170 Z"/>
+          <text class="lobe" x="200" y="178" text-anchor="middle">Dev</text>
+          <text class="lobe" x="400" y="178" text-anchor="middle">Ops</text>
+          <circle class="node" cx="185" cy="104" r="7"/><text x="185" y="82" text-anchor="middle">Code</text>
+          <circle class="node" cx="110" cy="170" r="7"/><text x="94" y="175" text-anchor="end">Build</text>
+          <circle class="node" cx="185" cy="236" r="7"/><text x="185" y="266" text-anchor="middle">Test</text>
+          <circle class="node" cx="415" cy="104" r="7"/><text x="415" y="82" text-anchor="middle">Deploy</text>
+          <circle class="node" cx="490" cy="170" r="7"/><text x="506" y="175" text-anchor="start">Operate</text>
+          <circle class="node" cx="415" cy="236" r="7"/><text x="415" y="266" text-anchor="middle">Monitor</text>
+          <g transform="translate(300 170)">
+            <path d="M0 -30 L24 -20 V2 C24 18 12 28 0 33 C-12 28 -24 18 -24 2 V-20 Z" fill="#0B1D45" stroke="#F4B860" stroke-width="2.5"/>
+            <path d="M-9 1 L-2 8 L11 -6" fill="none" stroke="#F4B860" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </g>
+          <text x="300" y="312" text-anchor="middle" style="fill:#F4B860;font-weight:600">Security built into every stage</text>
+          <circle class="pulse" r="6">
+            <animateMotion dur="7s" repeatCount="indefinite" rotate="auto"><mpath href="#inf"/></animateMotion>
+          </circle>
+        </svg>
+      </figure>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap">
+      <ul>
+        <li><strong>6 years</strong><span>in enterprise infrastructure</span></li>
+        <li><strong>1,000+</strong><span>Linux servers automated</span></li>
+        <li><strong>1 week → 1 hr</strong><span>health-check scans, via Ansible</span></li>
+        <li><strong>3.9 GPA</strong><span>M.S. Informatics, Northeastern</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head">
+        <h2>Projects</h2>
+        <p>Cloud-native builds and automation work, from hackathon wins to production infrastructure.</p>
+      </div>
+      <div class="projects">
+        <article class="card feature" style="--accent:linear-gradient(90deg,var(--amber),var(--violet))">
+          <div style="display:flex;flex-direction:column;gap:1rem;align-items:flex-start">
+            <span class="badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg>
+              Won Solution Architect Hackathon</span>
+            <h3>PilarPrep: GenAI pre-meeting intelligence</h3>
+            <p>An event-driven GenAI application on AWS that generates structured, human-validated customer briefing packets so Solution Architects walk into every meeting prepared.</p>
+            <ul class="tags"><li>Amazon Bedrock</li><li>SQS</li><li>S3</li><li>Cognito</li><li>IAM</li><li>Event-driven</li></ul>
+            <a class="repo" href="https://github.com/aadams35/Pilarprep" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+              View code</a>
+          </div>
+          <svg class="arch" viewBox="0 0 360 230" role="img" aria-label="Architecture: user signs in with Cognito, requests flow through SQS to Amazon Bedrock, briefings are stored in S3, all governed by IAM">
+            <rect x="10" y="20" width="96" height="44" rx="8"/><text x="58" y="47" text-anchor="middle">Cognito</text>
+            <rect x="132" y="20" width="96" height="44" rx="8"/><text x="180" y="47" text-anchor="middle">SQS queue</text>
+            <rect x="254" y="20" width="96" height="44" rx="8"/><text x="302" y="47" text-anchor="middle">Bedrock</text>
+            <rect x="254" y="110" width="96" height="44" rx="8"/><text x="302" y="137" text-anchor="middle">S3 packets</text>
+            <rect x="132" y="110" width="96" height="44" rx="8"/><text x="180" y="137" text-anchor="middle">SA review</text>
+            <path class="ln" d="M106 42H132M228 42H254M302 64V110M254 132H228"/>
+            <rect x="10" y="182" width="340" height="36" rx="8" style="fill:rgba(244,184,96,.08);stroke:#F4B860"/>
+            <text x="180" y="205" text-anchor="middle" style="fill:#F4B860">IAM least-privilege across every service</text>
+          </svg>
+        </article>
+
+        <article class="card" style="--accent:var(--violet)">
+          <h3>Prisere Digital Twin</h3>
+          <p>An AI-powered risk analytics platform that securely pulls QuickBooks financial data through OAuth 2.0 and uses the Claude API to deliver financial risk analysis and business-resilience recommendations.</p>
+          <ul class="tags"><li>OAuth 2.0</li><li>Supabase</li><li>Claude API</li><li>QuickBooks API</li></ul>
+          <a class="repo" href="https://github.com/SnehaHBhat/Prisere_Digital_twin" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            View code</a>
+        </article>
+
+        <article class="card" style="--accent:var(--mint)">
+          <h3>Health-check automation at scale</h3>
+          <p>Python and Ansible automation that scans 1,000+ enterprise Linux servers for security and configuration health, cutting more than a week of manual effort to about an hour.</p>
+          <ul class="tags"><li>Ansible</li><li>Python</li><li>RHEL</li><li>Kyndryl</li></ul>
+        </article>
+
+        <article class="card" style="--accent:var(--cyan)">
+          <h3>On-prem to AWS migration strategy</h3>
+          <p>Planned client migrations of on-premises applications to AWS by inventorying workloads and IT assets, and designing cut-overs for minimal downtime.</p>
+          <ul class="tags"><li>AWS</li><li>Migration planning</li><li>Kyndryl</li></ul>
+        </article>
+
+        <article class="card" style="--accent:var(--amber)">
+          <h3>Least-privilege access controls</h3>
+          <p>Designed role-based access across enterprise Linux estates with sudo policies, group permissions, ACLs and command-level privileges.</p>
+          <ul class="tags"><li>RBAC</li><li>Linux ACLs</li><li>ISO 27001</li></ul>
+        </article>
+      </div>
+
+      <div class="gh-cta">
+        <p><strong>More on GitHub</strong>Automation scripts, playbooks and cloud experiments live in my repositories.</p>
+        <a class="btn ghost" href="https://github.com/SnehaHBhat" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          Browse all repositories</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="alt">
+    <div class="wrap">
+      <div class="head">
+        <h2>Skills</h2>
+        <p>Where cloud, automation and security meet.</p>
+      </div>
+      <div class="skills">
+        <div class="skill">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H7a5 5 0 1 1 .9-9.92A6 6 0 0 1 19.5 11a4 4 0 0 1-2 8Z"/></svg></div>
+          <h3>Cloud</h3>
+          <ul><li>AWS (EC2, VPC, S3, DynamoDB)</li><li>Amazon Bedrock, SQS, Cognito</li><li>Oracle Cloud Infrastructure</li><li>Supabase</li></ul>
+        </div>
+        <div class="skill">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></div>
+          <h3>DevOps &amp; Automation</h3>
+          <ul><li>Ansible</li><li>Docker</li><li>Git</li><li>Python, Bash, SQL</li><li>Cron scheduling</li></ul>
+        </div>
+        <div class="skill">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+          <h3>Security &amp; Compliance</h3>
+          <ul><li>IAM, RBAC, OAuth 2.0</li><li>Vulnerability remediation</li><li>CVE-driven patching</li><li>ISO 27001 audits</li></ul>
+        </div>
+        <div class="skill">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg></div>
+          <h3>Systems &amp; Operations</h3>
+          <ul><li>Red Hat Enterprise Linux</li><li>vCenter, IBM HMC</li><li>ServiceNow, Jira</li><li>SCCM, SCCD</li></ul>
+        </div>
+      </div>
+      <div class="certs">
+        <div class="cert">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 5-3 5 3-1.5-7"/></svg>
+          <div><strong>AWS Certified</strong><span>Amazon Web Services</span></div>
+        </div>
+        <div class="cert">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 7 5-3 5 3-1.5-7"/></svg>
+          <div><strong>Oracle Cloud Certified</strong><span>Oracle Cloud Infrastructure</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="head">
+        <h2>Experience</h2>
+        <p>Six years across support, system administration and infrastructure engineering.</p>
+      </div>
+      <ol class="timeline">
+        <li>
+          <span class="when">Sept 2021 – May 2023</span>
+          <h3>Infrastructure Engineer</h3>
+          <span class="org">Kyndryl, Bengaluru</span>
+          <ul>
+            <li>Automated health-check scanning for 1,000+ servers with Python and Ansible, cutting a week of manual work to an hour.</li>
+            <li>Designed least-privilege RBAC across enterprise Linux through sudo policies and command-level privileges.</li>
+            <li>Led risk and compliance for the infrastructure team, running ISO 27001 and ISEC audits end to end.</li>
+            <li>Built AWS migration strategies for clients moving on-premises applications to the cloud.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">Jan 2019 – Sept 2021</span>
+          <h3>Linux System Administrator</h3>
+          <span class="org">IBM, Bengaluru</span>
+          <ul>
+            <li>Ran CVE-driven security patching across physical and virtual servers for a banking client.</li>
+            <li>Secured file systems with ownership, permissions and ACLs to protect sensitive data.</li>
+            <li>Automated recurring admin tasks with shell scripts and Crontab.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="when">Aug 2017 – Jan 2019</span>
+          <h3>Technical Support Engineer</h3>
+          <span class="org">IBM, Bengaluru</span>
+          <ul>
+            <li>Resolved 100+ global L2/L3 incidents a week, meeting SLAs with 95%+ customer satisfaction.</li>
+            <li>Mentored support engineers and improved troubleshooting workflows and documentation.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <div class="edu">
+        <div>
+          <span class="when">2025 – 2026</span>
+          <h3>Master of Informatics, Cloud Computing</h3>
+          <p>Northeastern University, Boston. GPA 3.9/4</p>
+        </div>
+        <div>
+          <span class="when">2013 – 2017</span>
+          <h3>B.E. Electronics &amp; Communication</h3>
+          <p>Canara Engineering College (VTU), India</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <p class="big">Let’s build something <span class="grad">secure and scalable.</span></p>
+      <p>I’m based in Boston and looking for Cloud, DevOps and Security Engineering roles. The fastest way to reach me is email or LinkedIn.</p>
+      <div class="links">
+        <a class="btn primary" href="mailto:sneha.bhat2395@gmail.com">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          sneha.bhat2395@gmail.com</a>
+        <a class="btn accent" href="assets/Sneha-H-Bhat-Resume.pdf" download="Sneha-H-Bhat-Resume.pdf">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m16.5 10.5-4.5 4.5-4.5-4.5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+          Download résumé</a>
+        <a class="btn ghost" href="https://github.com/SnehaHBhat" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48l-.01-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85l-.01 2.75c0 .26.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          GitHub</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/sneha-h-bhat" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm7 0h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4v-11Z"/></svg>
+          LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Sneha H Bhat. Boston, MA</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/SnehaHBhat" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/sneha-h-bhat" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="assets/Sneha-H-Bhat-Resume.pdf" download="Sneha-H-Bhat-Resume.pdf">Résumé</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
